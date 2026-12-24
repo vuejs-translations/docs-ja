@@ -27,7 +27,7 @@
 
   ref の値としてオブジェクトが代入された場合、[reactive()](#reactive) でそのオブジェクトは深いリアクティブになります。これはオブジェクトがネストした ref を含む場合、それが深くアンラップされることも意味します。
 
-  深い変換を避けるためには、代わりに [`shallowRef()`](./reactivity-advanced#shallowref) 使用します。
+  深い変換を避けるためには、代わりに [`shallowRef()`](./reactivity-advanced#shallowref) を使用します。
 
 - **例**
 
@@ -130,7 +130,7 @@
 
   また、ref がリアクティブな配列の要素や、`Map` のようなネイティブなコレクションタイプとしてアクセスされた場合、ref のアンラップは行われないことにも注意が必要です。
 
-  深い変換を避け、ルートレベルのリアクティビティーのみを保持するためには、代わりに [shallowReactive()](./reactivity-advanced#shallowreactive) 使用します。
+  深い変換を避け、ルートレベルのリアクティビティーのみを保持するためには、代わりに [shallowReactive()](./reactivity-advanced#shallowreactive) を使用します。
 
   返されたオブジェクトとそのネストされたオブジェクトは [ES Proxy](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Proxy) でラップされ、元のオブジェクトと**等しくなりません**。元のオブジェクトに依存することを避け、リアクティブなプロキシのみを使用することが推奨されます。
 
@@ -431,7 +431,7 @@
   [`watchEffect()`](#watcheffect) と比較すると、`watch()` は以下のことができます:
 
   - 副作用を遅延的に実行します
-  - どのような状態でウォッチャーを再実行させるべきかについて、より具体的に説明します
+  - どの状態がウォッチャーの再実行をトリガーするかを、より具体的に指定できます
   - ウォッチ状態の前の値と現在の値の両方にアクセスします
 
 - **例**

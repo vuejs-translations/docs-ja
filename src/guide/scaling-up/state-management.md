@@ -52,7 +52,7 @@ export default {
 
 この例は、以下のパーツで構成される自己完結型のユニットです:
 
-- **state（状態）** は、アプリケーション駆動する信頼できる情報源（the source of truth）です
+- **state（状態）** は、アプリケーションを駆動する信頼できる情報源（the source of truth）です
 - **view（ビュー）**　は、**state（状態）** の宣言的な写像（declarative mapping）です
 - **actions（アクション）**　は、**view（ビュー）** からのユーザー入力に反応して state を変更するための方法を提供します
 

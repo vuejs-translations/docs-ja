@@ -2,7 +2,7 @@
 
 これまで Vue はリアクティビティーと宣言的レンダリングのおかげですべての DOM 更新を処理してくれました。しかし、必然的に DOM を手動で操作する必要がある場合があります。
 
-<a target="_blank" href="/api/built-in-special-attributes.html#ref">特別な `ref` 属性</a>（例: テンプレート内の要素）をつかって、テンプレート参照が要求できます:
+<a target="_blank" href="/api/built-in-special-attributes.html#ref">特別な `ref` 属性</a>を使って、**テンプレート参照**（つまりテンプレート内の要素への参照）を要求できます:
 
 ```vue-html
 <p ref="pElementRef">hello</p>
@@ -33,7 +33,7 @@ setup() {
 
 </div>
 
-ref は `null` で初期化されることに注目してください。これは <span class="sfc">`<script setup>`</span><span class="html">`setup()`</span> が実行時に要素がまだ存在されないためです。テンプレート参照はコンポーネントが**マウントした後**でないとアクセスできません。
+ref は `null` で初期化されることに注目してください。これは <span class="sfc">`<script setup>`</span><span class="html">`setup()`</span> が実行される時点では要素がまだ存在しないためです。テンプレート参照はコンポーネントが**マウントした後**でないとアクセスできません。
 
 マウントした後のコードを実施したい場合、`onMounted()` の関数が使えます:
 
@@ -67,7 +67,7 @@ createApp({
 
 <div class="options-api">
 
-要素が `this.$refs` は `this.$refs.pElementRef` として公開されますが、コンポーネントが**マウントされた後**でないとにアクセスできません。
+要素は `this.$refs` に `this.$refs.pElementRef` として公開されますが、コンポーネントが**マウントされた後**でないとアクセスできません。
 
 マウントした後のコードを実施したい場合、`mounted` の option が使えます:
 

@@ -186,7 +186,7 @@ useComposable(() => foo)
 
 ### props 名の大文字・小文字の使い分け {#prop-name-casing}
 
-長い名での大文字・小文字の使い分け名は、camelCase（キャメルケース）で宣言します。そうすると、プロパティのキーとして使うときに引用符を使わなくて済みます。camelCase は JavaScript の有効な識別子であるため、以下のようにテンプレート内の式で直接参照できます:
+長い props 名は camelCase（キャメルケース）で宣言します。そうすると、プロパティのキーとして使うときに引用符を使わなくて済みます。camelCase は JavaScript の有効な識別子であるため、以下のようにテンプレート内の式で直接参照できます:
 
 <div class="composition-api">
 
@@ -656,7 +656,7 @@ export default {
 
 Vue は `instanceof Person` を使って、`author` props の値が本当に `Person` クラスのインスタンスであるかどうかを検証しています。
 
-## null になる可能性がある型 {#nullable-type}
+### null になる可能性がある型 {#nullable-type}
 
 型が必須だが null になる可能性がある場合、`null` を含む配列構文を使用できます:
 

@@ -6,7 +6,7 @@
 
 ## Vue でカスタム要素を使う {#using-custom-elements-in-vue}
 
-Vue は[カスタム要素の全てのテストにおいてスコアは 100% 完璧です](https://custom-elements-everywhere.com/libraries/vue/results/results.html)。Vue アプリケーション内部でカスタム要素を使うことはネイティブ HTML 要素を使うこととほぼ同じですが、いくつか注意点があります:
+Vue は [Custom Elements Everywhere のテストで 100% の満点を獲得しています](https://custom-elements-everywhere.com/libraries/vue/results/results.html)。Vue アプリケーション内部でカスタム要素を使うことはネイティブ HTML 要素を使うこととほぼ同じですが、いくつか注意点があります:
 
 ### コンポーネント解決のスキップ {#skipping-component-resolution}
 
@@ -139,7 +139,7 @@ document.body.appendChild(
   }
   ```
 
-  そして、カスタム要素での使用される場合:
+  そして、カスタム要素が使用される場合:
 
   ```vue-html
   <my-element selected index="1"></my-element>
@@ -167,7 +167,7 @@ document.body.appendChild(
 
 #### Provide / Inject {#provide-inject}
 
-[Provide / Inject API](/guide/components/provide-inject#provide-inject) と [Composition API](/api/composition-api-dependency-injection#provide) も、Vue で定義されたカスタム要素間で動作します。しかしながら、これは**カスタム要素間**のみ動作するということに注意してください。つまり、Vue で定義されたカスタム要素は、カスタム要素ではない Vue コンポーネントによってプロパティを注入することはできません。
+[Provide / Inject API](/guide/components/provide-inject#provide-inject) と [Composition API](/api/composition-api-dependency-injection#provide) も、Vue で定義されたカスタム要素間で動作します。しかしながら、これは**カスタム要素間**のみ動作するということに注意してください。つまり、Vue で定義されたカスタム要素は、カスタム要素ではない Vue コンポーネントが提供したプロパティを注入することはできません。
 
 #### アプリケーションレベルの設定 <sup class="vt-badge" data-text="3.5+" /> {#app-level-config}
 
@@ -271,7 +271,7 @@ export function MyComponent() {
 
 Vue SFC テンプレートを記述する際には、カスタム要素として定義されたものも含めて、Vue コンポーネントの[型チェック](/guide/scaling-up/tooling.html#typescript) を行うとよいでしょう。
 
-カスタム要素はネイティブ API を使用してグローバルに登録されるため、デフォルトでは Vue テンプレートで使用された際に型推論が行われません。カスタム要素として登録された Vue コンポーネントに型サポートを提供するには、Vue テンプレートおよび/または [JSX](https://www.typescriptlang.org/docs/handbook/jsx.html#intrinsic-elements) で [`GlobalComponents` インターフェース](https://github.com/vuejs/language-tools/wiki/Global-Component-Types)を使用してグローバルコンポーネントの型付けを登録します。
+カスタム要素はネイティブ API を使用してグローバルに登録されるため、デフォルトでは Vue テンプレートで使用された際に型推論が行われません。カスタム要素として登録された Vue コンポーネントに型サポートを提供するには、Vue テンプレートでの型チェックのために [`GlobalComponents` インターフェース](https://github.com/vuejs/language-tools/wiki/Global-Component-Types)を拡張して、グローバルコンポーネントの型付けを登録します（JSX を使う場合は、代わりに [JSX.IntrinsicElements](https://www.typescriptlang.org/docs/handbook/jsx.html#intrinsic-elements) 型を拡張できますが、ここでは扱いません）。
 
 Vue で作成されたカスタム要素の型を定義する方法は次のとおりです:
 
@@ -508,11 +508,11 @@ Vue のコンポーネントモデルは、これらのニーズを考慮して�
 
 有能なエンジニアリングチームであれば、ネイティブのカスタム要素上に同等のものを構築することができるでしょう。しかし、これは、Vue のような成熟したフレームワークのエコシステムやコミュニティーの恩恵を受けられない一方で、自社フレームワークの長期的なメンテナンスの負担を負うことを意味します。
 
-カスタム要素をコンポーネントモデルの基礎として使用しているフレームワークもありますが、いずれも上記のような問題に対して独自の解決策を導入しなければなりません。これらのフレームワークを使用することは、これらの問題を解決する方法に関する彼らの技術的な決定を受け入れることを意味します。これは、宣伝されているかもしれませんが、潜在的な将来の解約から自動的に保護されるものではありません。
+カスタム要素をコンポーネントモデルの基礎として使用しているフレームワークもありますが、いずれも上記のような問題に対して独自の解決策を導入しなければなりません。これらのフレームワークを使用することは、これらの問題を解決する方法に関する彼らの技術的な決定を受け入れることを意味します。宣伝文句がどうであれ、将来起こりうる仕様や方針の変化から自動的に守られるわけではありません。
 
 また、カスタム要素では限界があると感じる部分もあります:
 
-- スロットの評価時間が長いと、コンポーネントの構成を妨げます。Vue の[スコープ付きスロット](/guide/components/slots#scoped-slots)は、コンポーネント構成における強力なメカニズムですが、ネイティブスロットの先行性質のため、カスタム要素はサポートされません。先行スロットは、受信側のコンポーネントがスロットコンテンツの一部をレンダリングするタイミングやその有無を制御できないことを意味します。
+- スロットの先行評価は、コンポーネントの構成を妨げます。Vue の[スコープ付きスロット](/guide/components/slots#scoped-slots)は、コンポーネント構成における強力なメカニズムですが、ネイティブスロットは先行評価されるため、カスタム要素ではサポートできません。また、スロットが先行評価されると、受信側のコンポーネントがスロットコンテンツの一部をレンダリングするタイミングやその有無を制御できません。
 
 - 現在、shadow DOM にスコープされた CSS を持つカスタム要素を配布するには、実行時に shadow root に注入できるように、JavaScript 内に CSS を埋め込む必要があります。また、SSR のシナリオでは、マークアップに重複したスタイルが発生します。この分野は、[プラットフォーム機能](https://github.com/whatwg/html/pull/4898/)としての開発が進められていますが、現時点ではまだ一般的にサポートされているわけではなく、パフォーマンスや SSR の面でも解決すべき問題があります。一方で、Vue の SFC は、スタイルをプレーンな CSS ファイルに抽出することをサポートする [CSS スコープ化するメカニズム](/api/sfc-css-features)を提供しています。
 

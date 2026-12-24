@@ -82,7 +82,7 @@ React の仮想 DOM 実装や他のほとんどの仮想 DOM 実装は完全に�
 
 [テンプレートエクスプローラーで観察する](https://template-explorer.vuejs.org/#eyJzcmMiOiI8ZGl2PlxuICA8ZGl2PmZvbzwvZGl2PiA8IS0tIGNhY2hlZCAtLT5cbiAgPGRpdj5iYXI8L2Rpdj4gPCEtLSBjYWNoZWQgLS0+XG4gIDxkaXY+e3sgZHluYW1pYyB9fTwvZGl2PlxuPC9kaXY+XG4iLCJvcHRpb25zIjp7ImhvaXN0U3RhdGljIjp0cnVlfX0=)
 
-`foo` と `bar` の div は静的なので、再レンダリングのたびに vnode を再作成して差分を取ることは不要です。レンダラーは、最初のレンダリング時にこれらの vnode を作成し、キャッシュして、その後の再レンダリングのたびに同じ vnode を再利用します。レンダラーは古い vnode と新しい vnode が同じものであることに認識した場合、それらの差分比較を完全にスキップすることもできます。
+`foo` と `bar` の div は静的なので、再レンダリングのたびに vnode を再作成して差分を取ることは不要です。レンダラーは、最初のレンダリング時にこれらの vnode を作成し、キャッシュして、その後の再レンダリングのたびに同じ vnode を再利用します。レンダラーは古い vnode と新しい vnode が同じものであることを認識した場合、それらの差分比較を完全にスキップすることもできます。
 
 加えて、連続する静的要素が十分にある場合、これらのノードのプレーンな HTML 文字列を含む単一の "静的 vnode" に凝縮されます（[例](https://template-explorer.vuejs.org/#eyJzcmMiOiI8ZGl2PlxuICA8ZGl2IGNsYXNzPVwiZm9vXCI+Zm9vPC9kaXY+XG4gIDxkaXYgY2xhc3M9XCJmb29cIj5mb288L2Rpdj5cbiAgPGRpdiBjbGFzcz1cImZvb1wiPmZvbzwvZGl2PlxuICA8ZGl2IGNsYXNzPVwiZm9vXCI+Zm9vPC9kaXY+XG4gIDxkaXYgY2xhc3M9XCJmb29cIj5mb288L2Rpdj5cbiAgPGRpdj57eyBkeW5hbWljIH19PC9kaXY+XG48L2Rpdj4iLCJzc3IiOmZhbHNlLCJvcHRpb25zIjp7ImhvaXN0U3RhdGljIjp0cnVlfX0=)）。これらの静的 vnode は、`innerHTML` を直接設定してマウントされます。
 
@@ -187,6 +187,6 @@ div (block root)
 
 パッチフラグとツリーのフラット化により、Vue の[SSR ハイドレーション](/guide/scaling-up/ssr#client-hydration) のパフォーマンスが大幅に改善されます:
 
-- 単一要素ハイドレーションは対応する vnode パッチフラグに基づき高速にパスを取得できます。
+- 単一要素ハイドレーションは対応する vnode パッチフラグに基づき高速な処理パス（fast path）を通れます。
 
 - ハイドレーション中は、ブロックノードとその動的な子孫ノードのみを走査すればよく、テンプレートレベルでの部分的なハイドレーションが効果的に実現されています。

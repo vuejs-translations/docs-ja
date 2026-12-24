@@ -169,7 +169,7 @@ import ButtonCounter from './ButtonCounter.vue'
 
 SFC では、ネイティブの HTML 要素と区別するために、子コンポーネントに `パスカルケース` のタグ名を使用することが推奨されます。ネイティブの HTML のタグ名は大文字小文字を区別しませんが、Vue の SFC はコンパイルされたフォーマットなので、大文字小文字を区別するタグ名を使うことができます。また、タグを閉じるために `/>` を使用することができます。
 
-テンプレートを DOM で直接作成する場合（例えば、ネイティブの `<template>` 要素のコンテンツとして）、テンプレートはブラウザのネイティブな HTML パース動作に従います。そのような場合には、`ケバブケース` を使用してコンポーネントにクロージングタグを明示する必要があります:
+テンプレートを DOM で直接作成する場合（例えば、ネイティブの `<template>` 要素のコンテンツとして）、テンプレートはブラウザのネイティブな HTML パース動作に従います。そのような場合には、コンポーネントに `kebab-case` と明示的な閉じタグを使用する必要があります:
 
 ```vue-html
 <!-- DOM の中にテンプレートが書かれた場合 -->
@@ -381,7 +381,7 @@ const postFontSize = ref(1)
 </template>
 ```
 
-`enlarge-text="postFontSize += 0.1"` リスナーのおかげで、親はイベントを受け取り `postFontSize` の値を更新することができます。
+`@enlarge-text="postFontSize += 0.1"` リスナーのおかげで、親はイベントを受け取り `postFontSize` の値を更新することができます。
 
 <div class="options-api">
 
@@ -419,7 +419,7 @@ defineEmits(['enlarge-text'])
 
 </div>
 
-コンポーネントが発行する全てのイベントをドキュメント化することで、必要に応じてそれらを[バリデーション](/guide/components/events#events-validation)しています。また、これは Vue が暗黙的に子コンポーネントのルート要素にイベントをネイティブリスナーとして適用するのを避けることにもなります。
+これにより、コンポーネントが発行する全てのイベントがドキュメント化され、任意で[バリデーション](/guide/components/events#events-validation)もできます。また、これは Vue が暗黙的に子コンポーネントのルート要素にイベントをネイティブリスナーとして適用するのを避けることにもなります。
 
 <div class="composition-api">
 
@@ -448,7 +448,7 @@ export default {
 
 </div>
 
-カスタムコンポーネントについては以上となりますが、このページを読み終え内容に慣れてきたら、後ほど[カスタムイベント](/guide/components/events)の完全ガイドを読みにくることをおすすめします。
+カスタムコンポーネントイベントについては以上となりますが、このページを読み終え内容に慣れてきたら、後ほど[カスタムイベント](/guide/components/events)の完全ガイドを読みにくることをおすすめします。
 
 ## スロットを使ったコンテンツ配信 {#content-distribution-with-slots}
 
@@ -589,7 +589,7 @@ const BlogPost = {
 <my-component></my-component>
 ```
 
-これは HTML の仕様では、[いくつかの特定の要素](https://html.spec.whatwg.org/multipage/syntax.html#void-elements)でのみ自己クロージングタグの省略が認められているからです。最も一般的なのは `<input>` と `<img>` です。他のすべての要素では、自己クロージングタグを省略すると、ネイティブの HTML パーサーは開始タグを終了させなかったと判断します。例えば、次のようなスニペットです:
+これは HTML の仕様では、[いくつかの特定の要素](https://html.spec.whatwg.org/multipage/syntax.html#void-elements)でのみ終了タグの省略が認められているからです。最も一般的なのは `<input>` と `<img>` です。他のすべての要素では、終了タグを省略すると、ネイティブの HTML パーサーは開始タグを終了させなかったと判断します。例えば、次のようなスニペットです:
 
 ```vue-html
 <my-component /> <!-- ここがクロージングタグのつもりです -->

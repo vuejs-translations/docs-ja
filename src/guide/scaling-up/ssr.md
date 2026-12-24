@@ -198,7 +198,7 @@ server.get('/', (req, res) => {
 2. HTML シェルに `<script type="module" src="/client.js"></script>` を追加して、クライアントエントリーを読み込む。
 3. HTML シェルに [Import Map](https://html.spec.whatwg.org/multipage/webappapis.html#import-maps) を追加して、ブラウザー内で `import * from 'vue'` のような用法をサポートする。
 
-[StackBlitz で完璧な使い方を試す](https://stackblitz.com/fork/vue-ssr-example?file=index.js)。いま、こちらのボタンはインタラクティブになっています！
+[StackBlitz で完成した例を試す](https://stackblitz.com/fork/vue-ssr-example?file=index.js)。いま、こちらのボタンはインタラクティブになっています！
 
 ## より高度な解決法 {#higher-level-solutions}
 
@@ -281,7 +281,7 @@ Pinia のような状態管理ライブラリーは、このことを念頭に�
    <p><div>hi</div></p>
    ```
 
-   これをサーバーレンダリングした HTML で作成すると、ブラウザーは `<div>` に出会ったときに最初の `<p>` を消し、以下の DOM 構造にパースします:
+   これをサーバーレンダリングした HTML で作成すると、ブラウザーは `<div>` に出会ったときに最初の `<p>` を閉じ、以下の DOM 構造にパースします:
 
    ```html
    <p></p>
@@ -329,7 +329,7 @@ const myDirective = {
 
 テレポートは、SSR 中に特別な処理が必要です。レンダリングされたアプリにテレポートが含まれている場合、テレポートされたコンテンツはレンダリングされた文字列の一部にはなりません。より簡単な解決策は、マウント時にテレポートを条件付きでレンダリングすることです。
 
-テレポートしたコンテンツをハイドレートする必要がある場合は、ssr コンテキストオブジェクトの `teleports` props で公開されます:
+テレポートしたコンテンツをハイドレートする必要がある場合は、ssr コンテキストオブジェクトの `teleports` プロパティで公開されます:
 
 ```js
 const ctx = {}

@@ -92,7 +92,7 @@ Vue には、状態の変化に応じてトランジションやアニメーシ�
 
 4. `v-leave-from`: leave の開始状態。leave トランジションが発生するとすぐに追加され、1 フレーム後に削除されます。
 
-5. `v-leave-active`: leave のアクティブ状態。leave のすべてのフェーズで適用されます。leaving トランジションが発生するとすぐに追加され、トランジション / アニメーションが終了すると削除されます。このクラスを使用して、entering トランジションの持続時間、遅延、イージング関数を定義することができます。
+5. `v-leave-active`: leave のアクティブ状態。leave のすべてのフェーズで適用されます。leaving トランジションが発生するとすぐに追加され、トランジション / アニメーションが終了すると削除されます。このクラスを使用して、leaving トランジションの持続時間、遅延、イージング関数を定義することができます。
 
 6. `v-leave-to`: leave の終了状態。leave トランジションが発生した 1 フレーム後（`v-leave-from` の削除と同時）に追加され、トランジション / アニメーションが終了したときに削除されます。
 
@@ -124,7 +124,7 @@ Vue には、状態の変化に応じてトランジションやアニメーシ�
 
 ### CSS トランジション {#css-transitions}
 
-`<Transition>` は、上記の基本的な例に見られるように、[ネイティブの CSS トランジション](https://developer.mozilla.org/ja/docs/Web/CSS/CSS_Transitions/Using_CSS_transitions) と組み合わせて使用するのが最も一般的です。CSS プロパティ `transition` は、アニメーションを適用する CSS プロパティ、トランジションのの持続時間、[イージング関数](https://developer.mozilla.org/ja/docs/Web/CSS/easing-function) など、複数の設定を一括で指定することができるショートハンドです。
+`<Transition>` は、上記の基本的な例に見られるように、[ネイティブの CSS トランジション](https://developer.mozilla.org/ja/docs/Web/CSS/CSS_Transitions/Using_CSS_transitions) と組み合わせて使用するのが最も一般的です。CSS プロパティ `transition` は、アニメーションを適用する CSS プロパティ、トランジションの持続時間、[イージング関数](https://developer.mozilla.org/ja/docs/Web/CSS/easing-function) など、複数の設定を一括で指定することができるショートハンドです。
 
 以下は、より高度な例として、複数のプロパティをトランジションさせ、enter と leave で異なる持続時間とイージング関数を設定した例です:
 
@@ -261,7 +261,7 @@ Vue では、トランジションが終了したことを検知するために�
 
 ### ネストされたトランジションと明示的なトランジション期間の設定 {#nested-transitions-and-explicit-transition-durations}
 
-トランジションのクラスは `<Transiotion>` の直接の子要素のみに適用されますが、ネストされた CSS セレクターを使ってネストされた要素をトランジションできます:
+トランジションのクラスは `<Transition>` の直接の子要素のみに適用されますが、ネストされた CSS セレクターを使ってネストされた要素をトランジションできます:
 
 ```vue-html
 <Transition name="nested">
@@ -289,7 +289,7 @@ Vue では、トランジションが終了したことを検知するために�
 /* ... その他の必要な CSS は省略 */
 ```
 
-さらに、enter の際にネストされた要素にトランジションの遅延を追加することで、交互の enter アニメーションシーケンスを作成することも可能です:
+さらに、enter の際にネストされた要素にトランジションの遅延を追加することで、時間差のある enter アニメーションシーケンスを作成することも可能です:
 
 ```css{3}
 /* ネストされた要素の、交互アニメーション効果の enter の遅延 */

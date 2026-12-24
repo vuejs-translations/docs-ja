@@ -297,7 +297,7 @@ provide('read-only-count', readonly(count))
 
 インジェクションをプロバイダーとリアクティブに連携させるためには、[computed()](/api/reactivity-core#computed) 関数を使って、算出プロパティを提供する必要があります:
 
-```js{10}
+```js{12}
 import { computed } from 'vue'
 
 export default {

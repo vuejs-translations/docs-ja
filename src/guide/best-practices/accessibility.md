@@ -125,7 +125,7 @@ watch(
 | header          | role="banner"        | 第一の見出し: ページのタイトル                                                                                 |
 | nav             | role="navigation"    | ドキュメントや関連ドキュメントを辿るためのリンク集                           |
 | main            | role="main"          | ドキュメントの主要な、または中心となる内容。                                                                     |
-| footer          | role="contentinfo"   | 親文章に関する情報: 脚注/著作権情報/プライバシーステートメントへのリンク                           |
+| footer          | role="contentinfo"   | 親ドキュメントに関する情報: 脚注/著作権情報/プライバシーステートメントへのリンク                   |
 | aside           | role="complementary" | メインコンテンツをサポートしつつ、独立して意味を持つコンテンツ                                    |
 | search          | role="search"        | アプリケーションの検索機能を含むセクション                                               |
 | form            | role="form"          | フォームに関連する要素のコレクション                                                                           |

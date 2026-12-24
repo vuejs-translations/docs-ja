@@ -141,7 +141,7 @@ export default defineComponent({
 </template>
 ```
 
-`lang="ts"` は、`<script setup>` とともにも使用できます:
+`lang="ts"` は、`<script setup>` とともに使用できます:
 
 ```vue
 <script setup lang="ts">

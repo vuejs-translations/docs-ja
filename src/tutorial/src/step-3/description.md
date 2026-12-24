@@ -16,4 +16,4 @@ Vue では mustaches（二重中括弧）はテキスト補間のみ使用しま
 <div :id="dynamicId"></div>
 ```
 
-では、`<h1>` に `titleClass` の<span class="options-api">データプロパティ</span><span class="composition-api">ref</span> を値として動的の属性バインディングを追加してみましょう。正しくバインドできたら、文字が赤くなります。
+では、`titleClass` の<span class="options-api">データプロパティ</span><span class="composition-api">ref</span> を値として、`<h1>` に動的な `class` バインディングを追加してみましょう。正しくバインドできたら、文字が赤くなります。
