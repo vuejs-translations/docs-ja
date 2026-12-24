@@ -195,7 +195,7 @@ const open = ref(false)
 
 ## 遅延 Teleport <sup class="vt-badge" data-text="3.5+" /> {#deferred-teleport}
 
-Vue 3.5 以降では、`defer` prop を使用するとアプリケーションの他の部分がマウントされるまで、Teleport のターゲット解決を遅延できます。これにより、Vue によってレンダリングされるコンポーネントツリーの後の方にあるコンテナ要素をターゲットにすることができます：
+Vue 3.5 以降では、`defer` props を使用するとアプリケーションの他の部分がマウントされるまで、Teleport のターゲット解決を遅延できます。これにより、Vue によってレンダリングされるコンポーネントツリーの後の方にあるコンテナ要素をターゲットにすることができます：
 
 ```vue-html
 <Teleport defer to="#late-div">...</Teleport>
