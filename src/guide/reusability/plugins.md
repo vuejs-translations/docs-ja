@@ -54,7 +54,7 @@ export default {
 <h1>{{ $translate('greetings.hello') }}</h1>
 ```
 
-この関数はすべてのテンプレートでグローバルに利用できる必要があるので、プラグインの `app.config.globalProperties` にアタッチして、それを実現します:
+この関数はすべてのテンプレートでグローバルに利用できる必要があるので、プラグイン内で `app.config.globalProperties` にアタッチすることで実現します:
 
 ```js{3-10} [plugins/i18n.js]
 export default {

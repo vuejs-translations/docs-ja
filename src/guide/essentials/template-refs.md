@@ -275,7 +275,7 @@ onMounted(() => console.log(itemRefs.value))
 <details>
 <summary>3.5 以前の使用方法</summary>
 
-`useTemplateRef()` が導入されていなかった 3.5 以前のバージョンでは、テンプレートの ref 属性の値と一致する名前で ref を宣言する必要があります。 ref には配列の値も含まれます:
+`useTemplateRef()` が導入されていなかった 3.5 以前のバージョンでは、テンプレートの ref 属性の値と一致する名前で ref を宣言する必要があります。 また、ref の値には配列を指定しておく必要があります:
 
 ```vue
 <script setup>

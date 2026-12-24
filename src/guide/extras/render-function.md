@@ -604,7 +604,7 @@ h(MyComponent, null, {
 
 スロットを関数として渡すことで、子コンポーネントがスロットを遅延的に呼び出すことができます。これにより、スロットの依存関係が親ではなく子によって追跡されるようになり、より正確で効率的な更新が行われるようになります。
 
-## スコープ付きスロット（scoped slot） {#scoped-slots}
+### スコープ付きスロット（scoped slot） {#scoped-slots}
 
 親コンポーネントでスコープ付きスロットをレンダリングするには、子コンポーネントにスロットを渡します。スロットが `text` というパラメーターを持っていることに注意してください。スロットは子コンポーネントで呼び出され、子コンポーネントのデータが親コンポーネントに渡されます。
 
@@ -672,7 +672,7 @@ export default {
 
 ### `v-model` {#v-model}
 
-`v-model` ディレクティブは、テンプレートのコンパイル時に `modelValue` と `onUpdate:modelValue` props に展開されます:
+`v-model` ディレクティブは、テンプレートのコンパイル時に `modelValue` と `onUpdate:modelValue` props に展開されます。これらの props は自分で用意する必要があります:
 
 <div class="composition-api">
 
@@ -751,7 +751,7 @@ export default {
 <details>
 <summary>3.5 以前を使用している場合</summary>
 
-useTemplateRef() が導入されていない 3.5 より前のバージョンでは、ref() 自体を vnode の props としてとして渡すことにより、テンプレート参照が作成されます:
+useTemplateRef() が導入されていない 3.5 より前のバージョンでは、ref() 自体を vnode の props として渡すことにより、テンプレート参照が作成されます:
 
 ```js
 import { h, ref } from 'vue'

@@ -2,7 +2,7 @@
 
 ## 基本的な使い方 {#basic-usage}
 
-`setup()` フックは、次のような場合にコンポーネントで Composition API を使用するのためのエントリーポイントとして機能します:
+`setup()` フックは、次のような場合にコンポーネントで Composition API を使用するためのエントリーポイントとして機能します:
 
 1. ビルドステップなしでの Composition API の使用
 2. Options API コンポーネント内の Composition API に基づくコードの統合
@@ -40,7 +40,7 @@ export default {
 
 `setup` から返された [ref](/api/reactivity-core#ref) は、テンプレート内でアクセスされたときに[自動的に浅くアンラップされる](/guide/essentials/reactivity-fundamentals#deep-reactivity)ため、テンプレート内で `.value` を使用する必要はありません。また、`this` でアクセスしたときも同様にアンラップされます。
 
-`setup()` 自体はコンポーネントインスタンスにアクセスできません。- `this` は `setup()` 内では `undefined` 値を持ちます。Options API から Composition API で公開された値にアクセスすることができますが、その逆はできません。
+`setup()` 自体はコンポーネントインスタンスにアクセスできません。`this` は `setup()` 内では `undefined` 値を持ちます。Options API から Composition API で公開された値にアクセスすることができますが、その逆はできません。
 
 `setup()` は**同期的**にオブジェクトを返さなければなりません。`async setup()` が使用できるのは、そのコンポーネントが [Suspense](../guide/built-ins/suspense) コンポーネントの子孫であるときだけです。
 

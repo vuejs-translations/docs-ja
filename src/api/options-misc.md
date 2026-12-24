@@ -106,7 +106,7 @@
   - [フォールスルー属性](/guide/components/attrs)
   <div class="composition-api">
 
-  - [通常の `<script>` では `inheritAttrs` を使用します](/api/sfc-script-setup.html#usage-alongside-normal-script)
+  - [通常の `<script>` での `inheritAttrs` の使用](/api/sfc-script-setup.html#usage-alongside-normal-script)
   </div>
 
 ## components {#components}

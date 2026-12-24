@@ -192,7 +192,7 @@ const emit = defineEmits({
 </script>
 ```
 
-`<script setup>` で TypeScript 使用している場合、純粋な型アノテーションを使用して、発行するイベントを宣言することもできます:
+`<script setup>` で TypeScript を使用している場合、純粋な型アノテーションを使用して、発行するイベントを宣言することもできます:
 
 ```vue
 <script setup lang="ts">
