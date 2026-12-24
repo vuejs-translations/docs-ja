@@ -183,7 +183,7 @@ const props = defineProps({
 })
 
 function renameTodo() {
-  // prop 経由で親のリアクティブオブジェクトを変更している
+  // props 経由で親のリアクティブオブジェクトを変更している
   // つまり、子が親の所有するステートに手を出して変更している。
   props.todo.text = 'renamed by child'
 }
