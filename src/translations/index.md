@@ -26,6 +26,7 @@ aside: false
 
 - [العربية / アラビア語](https://ar.vuejs.org/) [[ソース](https://github.com/vuejs-translations/docs-ar)]
 - [Español / スペイン語](https://vue3-spanish-docs.netlify.app/) [[ソース](https://github.com/icarusgk/vuejs-spanish-docs)]
+- [Türkçe / トルコ語](https://vuejs-docs-tr.vercel.app/) [[ソース](https://github.com/poyrazavsever/vuejs-docs-tr)]
 
 ## 翻訳への貢献 {#contributing-to-translations}
 
