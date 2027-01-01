@@ -124,7 +124,7 @@
   ```
 
   :::tip
-  拡張するには、モジュールを `.ts` または `.d.ts` ファイルとして配置する必要があります。詳細は[グローバルプロパティの拡張](/guide/typescript/options-api#augmenting-global-properties)を参照してください。
+  拡張するには、モジュールを `.ts` または `.d.ts` ファイルとして配置する必要があります。詳細は[型拡張の配置](/guide/typescript/options-api#type-augmentation-placement)を参照してください。
   :::
 
 - **参照** [ガイド - グローバルプロパティの拡張](/guide/typescript/options-api#augmenting-global-properties)
@@ -146,7 +146,7 @@
   ```
 
   :::tip
-  拡張するには、モジュールを `.ts` または `.d.ts` ファイルとして配置する必要があります。詳細は[グローバルプロパティの拡張](/guide/typescript/options-api#augmenting-global-properties)を参照してください。
+  拡張するには、モジュールを `.ts` または `.d.ts` ファイルとして配置する必要があります。詳細は[型拡張の配置](/guide/typescript/options-api#type-augmentation-placement)を参照してください。
   :::
 
 - **参照** [ガイド - カスタムオプションの拡張](/guide/typescript/options-api#augmenting-custom-options)
@@ -173,7 +173,7 @@ TSX 要素で宣言されていない props を使用するため、許可され
   ```
 
   :::tip
-  拡張するには、モジュールを `.ts` または `.d.ts` ファイルとして配置する必要があります。詳細は[グローバルプロパティの拡張](/guide/typescript/options-api#augmenting-global-properties)を参照してください。
+  拡張するには、モジュールを `.ts` または `.d.ts` ファイルとして配置する必要があります。詳細は[型拡張の配置](/guide/typescript/options-api#type-augmentation-placement)を参照してください。
   :::
 
 ## CSSProperties {#cssproperties}
@@ -201,7 +201,7 @@ TSX 要素で宣言されていない props を使用するため、許可され
   ```
 
 :::tip
-拡張するには、モジュールを `.ts` または `.d.ts` ファイルとして配置する必要があります。詳細は[グローバルプロパティの拡張](/guide/typescript/options-api#augmenting-global-properties)を参照してください。
+拡張するには、モジュールを `.ts` または `.d.ts` ファイルとして配置する必要があります。詳細は[型拡張の配置](/guide/typescript/options-api#type-augmentation-placement)を参照してください。
 :::
 
 :::info 参照

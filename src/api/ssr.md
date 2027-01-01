@@ -182,7 +182,7 @@
       push(chunk) {
         if (chunk === null) {
           // 完了
-          console(`render complete: ${res}`)
+          console.log(`render complete: ${res}`)
         } else {
           res += chunk
         }
